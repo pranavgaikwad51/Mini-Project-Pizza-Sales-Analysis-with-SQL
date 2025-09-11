@@ -141,3 +141,22 @@ FROM order_details od
 JOIN pizzas p ON od.pizza_id = p.pizza_id
 GROUP BY p.pizza_type_id
 ORDER BY revenue_pct DESC;
+
+/* 2. Analyze the cumulative revenue generated over time. 
+Objective: Track how revenue accumulates over time. */
+
+select 
+    orders.date as date_list,
+    sum(pizzas.price * order_details.quantity) as daily_revenue,
+    sum(sum(pizzas.price * order_details.quantity)) 
+	over (order by orders.date) as cumulative_revenue
+from order_details
+join pizzas
+    on pizzas.pizza_id = order_details.pizza_id
+join orders
+    on orders.order_id = order_details.order_id
+group by orders.date
+order by orders.date asc;
+
+
+#------------ PROJECT COMPLETED-----------------#
